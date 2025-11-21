@@ -1,0 +1,196 @@
+import win.ui;
+import win.ui.menu;
+import win.ui.statusbar;
+import fsys.dlg;
+import fsys;
+import fsys.res;
+import console
+import reportX;
+/*DSG{{*/
+mainForm = win.form(text="材料调差";right=1160;bottom=727;parent=...)
+mainForm.add(
+custom={cls="custom";text="自定义控件";left=0;top=8;right=1144;bottom=688;ah=1;aw=1;z=1};
+progress={cls="progress";left=1056;top=704;right=1144;bottom=720;db=1;dr=1;edge=1;max=100;min=0;z=2}
+)
+/*}}*/
+
+var cmdPath="\res\dat2json\dat2json.exe"
+var cmdPPath="\res\dat2json\"
+
+
+tmpPath = fsys.getTempDir();
+
+if (!io.exist(tmpPath+cmdPPath)) {
+    fsys.res.saveRes(cmdPPath, tmpPath)	
+	}	
+cmdPath = tmpPath + cmdPath;
+
+
+
+var rpx = reportX(mainForm.custom);
+var statusbar = win.ui.statusbar(mainForm);
+rpx.OnError  = function(aMessage ){ 
+	 	   win.msgbox(aMessage)  
+	 	 };
+var filename; 
+statusbar.addItem("文件名", /*宽度*/);
+statusbar.setMinHeight(30);//设置最小高度（含上下边框宽度）
+
+var menuFile = win.ui.popmenu(mainForm);//创建弹出菜单
+menuFile.add(
+	"打开",
+	function(id){
+		var path = fsys.dlg.open('jgb文件|*.jgb|所有文件|*.*||',,,mainForm);
+	 	if(path){
+	 		
+	 	   filename= io.splitpath(path).name;
+	 	   statusbar.setText("文件名：" + path);
+	 	   mainForm.progress.startProgress();
+           var dat = thread.invokeAndWait(
+	 	  		function(path,cmdPath){
+	 	  			import process.popen
+					import web.json;
+					var prcs = process.popen(cmdPath,path);
+					prcs.codepage = 65001;
+    				var dat= prcs.read(-1);
+    				dat = web.json.parse(dat);	
+    				return dat;
+				}, path,cmdPath);
+	       	 rpx.lockUpdate(function(){
+	       	 	rpx.newReport();
+	       	 	dat2sheet_V2(rpx,dat)
+	      	})
+	 	   mainForm.progress.stopProgress();
+		}
+
+	} 
+) 
+
+import process; 
+import fsys.dirWatcher;
+import fsys.dlg.dir;
+
+menuFile.add(
+	"保存Excel文件",
+	function(id){
+		var path = fsys.dlg.save('xls文件|*.xls|所有文件|*.*||',,,mainForm,,filename);
+	
+	 	if(path){
+	 		
+	 		thread.invoke(function(path){
+	 			import win.ui
+	 			import console
+	 		 	while(io.exist(path,4) != path){
+	 		 		sleep(100)
+	 		 	}
+	 		 	win.msgbox("已保存")
+	 		 	return; 
+	 			},path);
+	 		rpx.exportExcel(path);
+	
+		}
+
+	} 
+) 
+
+var menuHelp = win.ui.popmenu(mainForm);//创建弹出菜单
+menuHelp.addTable( {
+	{ "关于";
+		function(id){
+			mainForm.msgbox("材料调差")
+		} 
+	};
+	{ /*---分隔线---*/ };
+	{ "退出";
+		function(id){
+			mainForm.close()
+		} 
+	};
+} )
+var menu = win.ui.menu(mainForm);//创建主菜单
+menu.add('文件',menuFile) 
+menu.add('帮助',menuHelp) 
+
+
+import process.popen;
+import console;
+import web.json;
+
+function dat2sheet(sheet,path) {
+	
+   var prcs = process.popen(cmdPath,path);
+	prcs.codepage = 65001;
+    var dat= prcs.jsonAll();
+    sheet.RowCount = #dat;
+    
+    var cow = 1
+    for(i=1;#dat;1){
+    	var v = dat[i];
+    	var brand = v["Brand"];
+    	for (ii=1; #brand;1) {
+    	    sheet.setCellValue(1,cow,v["Categories"]);
+    	    sheet.setCellValue(2,cow,v["Class"]);
+     		sheet.setCellValue(3,cow,v["Name"]);
+     		sheet.setCellValue(4,cow,v["Spec"]);
+     		sheet.setCellValue(5,cow,v["MainUnit"]);
+     		sheet.setCellValue(6,cow,brand[ii]["Price"]);
+     		sheet.setCellValue(7,cow,brand[ii]["PricePreTaxRate"]);
+     		sheet.setCellValue(8,cow,brand[ii]["Memo"]);
+     		sheet.setCellValue(9,cow,brand[ii]["QuoteTime"]);
+        	cow += 1;
+		}
+	}
+	
+}
+function dat2sheet_V2(sheet,dat) {
+	
+   
+    sheet.RowCount = #dat;
+    var cow = 1
+    for(i=1;#dat;1){
+    	var v = dat[i];
+    	var brand = v["Brand"];
+    	for (ii=1; #brand;1) {
+    	    sheet.setCellValue(1,cow,v["Categories"]);
+    	    sheet.setCellValue(2,cow,v["Class"]);
+     		sheet.setCellValue(3,cow,v["Name"]);
+     		sheet.setCellValue(4,cow,v["Spec"]);
+     		sheet.setCellValue(5,cow,v["MainUnit"]);
+     		sheet.setCellValue(6,cow,brand[ii]["Price"]);
+     		sheet.setCellValue(7,cow,brand[ii]["PricePreTaxRate"]);
+     		sheet.setCellValue(8,cow,brand[ii]["Memo"]);
+     		sheet.setCellValue(9,cow,brand[ii]["QuoteTime"]);
+        	cow += 1;
+		}
+	}
+	
+}
+
+/*
+function dat2sheet(sheet,path) {
+sheet.RowCount = 3000;
+var cow = 1
+var prcs = process.popen(cmdPath,path);
+prcs.codepage = 65001;
+var v = prcs.json(); 
+while(v != null){
+	var brand = v["Brand"];
+    for (ii=1; #brand;1) {
+     	sheet.setCellValue(1,cow,v["Name"]);
+     	sheet.setCellValue(2,cow,v["Spec"]);
+     	sheet.setCellValue(3,cow,v["MainUnit"]);
+     	sheet.setCellValue(4,cow,brand[ii]["Price"]);
+     	sheet.setCellValue(5,cow,brand[ii]["PricePreTaxRate"]);
+       	cow = cow + 1;
+  	}
+ v = prcs.json();
+}
+}
+*/
+
+
+
+
+mainForm.show() ;
+win.loopMessage(); 
+

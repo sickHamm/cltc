@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project ver="10" name="材料调差" libEmbed="true" icon="..." ui="win" output="材料调差.exe" CompanyName="单位名称" FileDescription="材料调差" LegalCopyright="Copyright (C) 作者 2023" ProductName="材料调差" InternalName="材料调差" FileVersion="0.0.0.52" ProductVersion="0.0.0.52" publishDir="/dist/" dstrip="false" local="false" ignored="false">
+	<file name="main.aardio" path="main.aardio" comment="main.aardio">
+		<file name="v1.aardio" path="v1.aardio" comment="v1.aardio"/>
+	</file>
+	<folder name="资源文件" path="res" embed="true" local="false" ignored="false">
+		<folder name="dat2json" path="res\dat2json" comment="res\dat2json" local="false" embed="false" ignored="false">
+			<file name="dat2json.exe" path="res\dat2json\dat2json.exe" comment="res\dat2json\dat2json.exe"/>
+			<file name="libatomic-1.dll" path="res\dat2json\libatomic-1.dll" comment="res\dat2json\libatomic-1.dll"/>
+			<file name="libdouble-conversion.dll" path="res\dat2json\libdouble-conversion.dll" comment="res\dat2json\libdouble-conversion.dll"/>
+			<file name="libgcc_s_seh-1.dll" path="res\dat2json\libgcc_s_seh-1.dll" comment="res\dat2json\libgcc_s_seh-1.dll"/>
+			<file name="libgomp-1.dll" path="res\dat2json\libgomp-1.dll" comment="res\dat2json\libgomp-1.dll"/>
+			<file name="libicudt72.dll" path="res\dat2json\libicudt72.dll" comment="res\dat2json\libicudt72.dll"/>
+			<file name="libicuin72.dll" path="res\dat2json\libicuin72.dll" comment="res\dat2json\libicuin72.dll"/>
+			<file name="libicuio72.dll" path="res\dat2json\libicuio72.dll" comment="res\dat2json\libicuio72.dll"/>
+			<file name="libicutest72.dll" path="res\dat2json\libicutest72.dll" comment="res\dat2json\libicutest72.dll"/>
+			<file name="libicutu72.dll" path="res\dat2json\libicutu72.dll" comment="res\dat2json\libicutu72.dll"/>
+			<file name="libicuuc72.dll" path="res\dat2json\libicuuc72.dll" comment="res\dat2json\libicuuc72.dll"/>
+			<file name="libpcre2-16-0.dll" path="res\dat2json\libpcre2-16-0.dll" comment="res\dat2json\libpcre2-16-0.dll"/>
+			<file name="libpcre2-32-0.dll" path="res\dat2json\libpcre2-32-0.dll" comment="res\dat2json\libpcre2-32-0.dll"/>
+			<file name="libpcre2-8-0.dll" path="res\dat2json\libpcre2-8-0.dll" comment="res\dat2json\libpcre2-8-0.dll"/>
+			<file name="libpcre2-posix-3.dll" path="res\dat2json\libpcre2-posix-3.dll" comment="res\dat2json\libpcre2-posix-3.dll"/>
+			<file name="libquadmath-0.dll" path="res\dat2json\libquadmath-0.dll" comment="res\dat2json\libquadmath-0.dll"/>
+			<file name="libquazip1-qt5.dll" path="res\dat2json\libquazip1-qt5.dll" comment="res\dat2json\libquazip1-qt5.dll"/>
+			<file name="libssp-0.dll" path="res\dat2json\libssp-0.dll" comment="res\dat2json\libssp-0.dll"/>
+			<file name="libstdc++-6.dll" path="res\dat2json\libstdc++-6.dll" comment="res\dat2json\libstdc++-6.dll"/>
+			<file name="libwinpthread-1.dll" path="res\dat2json\libwinpthread-1.dll" comment="res\dat2json\libwinpthread-1.dll"/>
+			<file name="libzstd.dll" path="res\dat2json\libzstd.dll" comment="res\dat2json\libzstd.dll"/>
+			<file name="Qt5Concurrent.dll" path="res\dat2json\Qt5Concurrent.dll" comment="res\dat2json\Qt5Concurrent.dll"/>
+			<file name="Qt5Core.dll" path="res\dat2json\Qt5Core.dll" comment="res\dat2json\Qt5Core.dll"/>
+			<file name="zlib1.dll" path="res\dat2json\zlib1.dll" comment="res\dat2json\zlib1.dll"/>
+		</folder>
+	</folder>
+	<folder name="窗体文件" path="dlg" comment="目录" embed="true" local="false" ignored="false"/>
+</project>
